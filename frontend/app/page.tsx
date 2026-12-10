@@ -3,17 +3,14 @@ import { ThemeControl } from "./theme-control";
 
 const notes = [
   {
-    number: "01",
     title: "保持好奇",
     text: "收集那些让人停下来多看一眼的技术、文字与微小灵感。",
   },
   {
-    number: "02",
     title: "慢慢做好",
     text: "不追逐所有热闹，只把真正喜欢的东西做得清楚、耐用。",
   },
   {
-    number: "03",
     title: "留点空白",
     text: "网页和生活都不必塞满。舒服，往往来自恰到好处。",
   },
@@ -31,7 +28,7 @@ export default function Home() {
             <a href="#about">关于</a>
             <a href="#notes">片段</a>
             <a href="https://github.com/skynamecat" target="_blank" rel="noreferrer">
-              GitHub <span aria-hidden="true">↗</span>
+GitHub
             </a>
           </nav>
           <ThemeControl />
@@ -40,7 +37,7 @@ export default function Home() {
 
       <div className="standard-home">
         <section className="hero" id="top">
-        <div className="eyebrow"><i /> 欢迎来坐坐</div>
+        <p className="eyebrow">欢迎来坐坐</p>
         <h1>
           在数字世界里，
           <br />
@@ -63,7 +60,6 @@ export default function Home() {
         </section>
 
         <section className="about section" id="about">
-        <p className="section-label">ABOUT / 关于</p>
         <div className="about-grid">
           <h2>喜欢简单的界面，<br />也喜欢复杂的问题。</h2>
           <div className="about-copy">
@@ -78,13 +74,11 @@ export default function Home() {
 
         <section className="section" id="notes">
         <div className="section-heading">
-          <p className="section-label">NOTES / 片段</p>
-          <p>一些反复想起的事</p>
+          <h2>一些反复想起的事</h2>
         </div>
         <div className="note-grid">
           {notes.map((note) => (
-            <article className="note-card" key={note.number}>
-              <span>{note.number}</span>
+            <article className="note-card" key={note.title}>
               <h3>{note.title}</h3>
               <p>{note.text}</p>
             </article>
@@ -93,10 +87,9 @@ export default function Home() {
         </section>
 
         <section className="contact section">
-        <p className="section-label">SAY HELLO / 打个招呼</p>
         <h2>如果你也在创造什么，<br />很高兴认识你。</h2>
         <a className="contact-link" href="https://github.com/skynamecat" target="_blank" rel="noreferrer">
-          在 GitHub 找到我 <span aria-hidden="true">↗</span>
+在 GitHub 找到我
         </a>
         </section>
 

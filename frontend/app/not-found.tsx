@@ -18,7 +18,7 @@ export default function NotFound() {
       </header>
       <section className="not-found-content">
         <div className="error-meta">
-          <p className="section-label">LOST IN SPACE / 走远了</p>
+          <p className="not-found-label">走远了</p>
           <p className="error-code" aria-hidden="true">404</p>
         </div>
         <div className="error-message">
