@@ -27,8 +27,8 @@ npm test
 - 主站：https://www.skynamecat.dpdns.org/
 - 服务器：`43.110.55.103`；发布目录：`/var/www/www`。
 - 上传内容仅为构建产物，排除 `pangbobo/`；不上传源码、Git、依赖或密钥。
-- nginx 配置：`/etc/nginx/hy2.conf`，站点为 `www.skynamecat.dpdns.org`；HTTPS 证书由 acme.sh 自动续期。
-- nginx 修改须先运行 `nginx -t -c /etc/nginx/hy2.conf`，通过后 `systemctl reload hy2-subscription`。
+- nginx 配置：`/etc/nginx/hy2.conf`，站点为 `www.skynamecat.dpdns.org`；HTTPS 证书由 acme.sh 自动续期。配置包含 `mime.types`，静态资源按扩展名返回正确类型；修改须先运行 `nginx -t -c /etc/nginx/hy2.conf`，通过后 `systemctl reload hy2-subscription`。
+- 域名经 Cloudflare 代理。曾因缺失 MIME 且被缓存导致样式丢失；当时在服务器端为 `index.html` 的 `_next/static` 引用临时添加 `?v=2` 绕过缓存。重新部署会生成新的哈希文件名，无需再添加。
 - `pdd.skynamecat.dpdns.org` 仍是独立占位站点，本次没有替换它。
 
 数据库与 Java 后端已从当前版本移除。无需安装 Java、PostgreSQL 或运行常驻 Node 服务，nginx 直接提供静态文件。
