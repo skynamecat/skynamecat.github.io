@@ -1,5 +1,3 @@
-import { DisplayModeControl } from "./display-mode-control";
-import { MinimalDialogue } from "./minimal-dialogue";
 import { MusicControl } from "./music-control";
 import { ThemeControl } from "./theme-control";
 
@@ -36,7 +34,6 @@ export default function Home() {
               GitHub <span aria-hidden="true">↗</span>
             </a>
           </nav>
-          <DisplayModeControl />
           <ThemeControl />
         </div>
       </header>
@@ -110,15 +107,6 @@ export default function Home() {
         </footer>
       </div>
 
-      <section className="minimal-home" aria-label="skynamecat 极简主页">
-        <div className="minimal-top-space" aria-hidden="true" />
-        <div className="minimal-identity">
-          <h1>skynamecat</h1>
-          <p>DEVELOPER · BUILDER · EXPLORER</p>
-          <span>互联网与 AI 产品探索者</span>
-        </div>
-        <MinimalDialogue />
-      </section>
 
       <MusicControl />
     </main>
