@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { ThemeControl } from "./theme-control";
 
@@ -10,9 +11,9 @@ export default function NotFound() {
   return (
     <main className="not-found-page">
       <header className="site-header">
-        <a className="wordmark" href="/" aria-label="返回首页">
+        <Link className="wordmark" href="/" aria-label="返回首页">
           skynamecat<span>°</span>
-        </a>
+        </Link>
         <ThemeControl />
       </header>
       <section className="not-found-content">
@@ -22,9 +23,9 @@ export default function NotFound() {
         </div>
         <div className="error-message">
           <p>也许页面搬走了，或者它还没开始生长。</p>
-          <a className="home-link" href="/">
+          <Link className="home-link" href="/">
             回到安静的地方 <span aria-hidden="true">→</span>
-          </a>
+          </Link>
         </div>
       </section>
       <div className="moon not-found-moon" aria-hidden="true">

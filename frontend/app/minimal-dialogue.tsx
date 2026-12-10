@@ -1,20 +1,11 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 
 type Message = {
   id: string;
   role: "site" | "visitor";
   text: string;
-};
-
-type ChatResponse = {
-  code: number;
-  data?: {
-    sessionId: string;
-    messageId: string;
-    answer: string;
-  };
 };
 
 const initialMessages: Message[] = [
@@ -29,9 +20,8 @@ function createReply(question: string) {
   if (/你好|嗨|hello/i.test(question)) return "你好呀，很高兴在这里遇见你。";
   if (/作品|项目|做过/.test(question)) return "我主要在做 Web、AI 和一些让数字生活更舒服的小项目。";
   if (/联系|邮箱|找到你/.test(question)) return "你可以在 GitHub 搜索 skynamecat 找到我。";
-  if (/庞菠菠|宠物/.test(question)) return "庞菠菠住在标准模式里，切回去就能和她互动。";
   if (/你是谁|介绍|关于你/.test(question)) return "我是 skynamecat，一个喜欢简单界面、也喜欢复杂问题的创造者。";
-  return "这个问题我先记下了。这里仍在慢慢生长，欢迎过一阵再来看看。";
+  return "这里只提供一些预设介绍。更多内容可以到我的 GitHub 看看。";
 }
 
 function createMessageId() {
@@ -46,49 +36,17 @@ function createMessageId() {
 export function MinimalDialogue() {
   const [messages, setMessages] = useState(initialMessages);
   const [input, setInput] = useState("");
-  const [isReplying, setIsReplying] = useState(false);
-  const sessionId = useRef<string | null>(null);
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
+  function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const question = input.trim();
-    if (!question || isReplying) return;
-
-    const visitorId = createMessageId();
-    setMessages((current) => [...current, { id: visitorId, role: "visitor", text: question }]);
+    if (!question) return;
+    setMessages((current) => [
+      ...current,
+      { id: createMessageId(), role: "visitor", text: question },
+      { id: createMessageId(), role: "site", text: createReply(question) },
+    ]);
     setInput("");
-    setIsReplying(true);
-
-    const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 8_000);
-
-    try {
-      const response = await fetch("/api/v1/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sessionId: sessionId.current, message: question }),
-        signal: controller.signal,
-      });
-      if (!response.ok) throw new Error(`Chat request failed: ${response.status}`);
-
-      const payload = (await response.json()) as ChatResponse;
-      if (payload.code !== 0 || !payload.data?.answer) throw new Error("Invalid chat response");
-
-      sessionId.current = payload.data.sessionId;
-      setMessages((current) => [
-        ...current,
-        { id: payload.data!.messageId, role: "site", text: payload.data!.answer },
-      ]);
-    } catch {
-      // Keep the static export pleasant during local/offline previews.
-      setMessages((current) => [
-        ...current,
-        { id: createMessageId(), role: "site", text: createReply(question) },
-      ]);
-    } finally {
-      window.clearTimeout(timeout);
-      setIsReplying(false);
-    }
   }
 
   return (
@@ -104,18 +62,18 @@ export function MinimalDialogue() {
           </article>
         ))}
       </div>
+      <p className="aside">预设问答 · 仅在本页显示，不保存消息</p>
       <form className="minimal-dock" onSubmit={submit}>
         <input
           value={input}
           onChange={(event) => setInput(event.target.value)}
           aria-label="与 skynamecat 对话"
-          placeholder="问我点什么…"
+          placeholder="了解我：项目、联系、介绍…"
           autoComplete="off"
           maxLength={500}
-          disabled={isReplying}
         />
-        <button type="submit" disabled={!input.trim() || isReplying} aria-label="发送消息">
-          {isReplying ? "·" : "↑"}
+        <button type="submit" disabled={!input.trim()} aria-label="发送消息">
+          ↑
         </button>
       </form>
     </>

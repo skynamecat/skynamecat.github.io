@@ -1,81 +1,34 @@
-# skynamecat 个人站
+# skynamecat 个人主页
 
-这是 skynamecat 的长期维护单仓库：极简/标准双模式前台、庞菠菠 3D 数字宠物、Spring Boot 对话服务与管理后台。
+纯静态个人主页，保留原有标准/极简模式、明暗主题、背景音乐和本地预设问答。没有盲盒页面、3D 展示、管理后台、API 或数据库依赖。问答仅在浏览器内匹配预设文案，不保存消息。
 
 ## 目录
 
-```text
-frontend/                 Next.js 静态前台
-  app/                    页面与交互组件
-  public/pangbobo/        线上使用的模型、贴图与精灵图
-  tests/                  前端构建产物测试
-admin-frontend/           独立 React + Three.js 管理前端
-  src/                    盲盒配置、动作预览和发布工作台
-backend/                  Spring Boot + PostgreSQL
-  src/main/java/          API、对话规则、管理后台、请求追踪
-  src/main/resources/     Thymeleaf 页面与 Flyway 数据库迁移
-deploy/                   服务端发布、Nginx 和环境变量示例
-assets/source/pangbobo-reference/
-                          不直接上线的庞菠菠原始参考图、多视图素材
-tools/pangbobo/           Blender/模型转换与动作制作脚本
-docs/                     架构与维护文档
-```
+- `frontend/`：Next.js 静态站点，构建输出为 `frontend/out/`。
+- `frontend/public/pangbobo/`：保留在 Git 中的原有 3D 资源，页面不引用，当前服务器发布时排除此目录。
+- `assets/source/`、`tools/`、`docs/pangbobo/`：保留的模型参考素材、离线制作工具及资产记录；不部署到网站。
+- `.github/workflows/deploy-pages.yml`：保留原有 GitHub Pages 发布流程。
 
-## 本地运行
+## 开发和验证
 
-前端：
+需要 Node.js 22.13 或以上版本：
 
-```powershell
+```bash
 cd frontend
 npm ci
 npm run dev
-```
-
-后端使用 Java 21；本机 JDK 优先从 `C:\Users\skynamecat\.jdks` 查找：
-
-```powershell
-$env:JAVA_HOME='C:\Users\skynamecat\.jdks\corretto-21.0.7'
-$env:Path="$env:JAVA_HOME\bin;$env:Path"
-cd backend
-mvn spring-boot:run
-```
-
-数据库和管理员账号通过环境变量配置，参见 `deploy/backend.env.example`，不要把密码提交到 Git。
-
-独立管理前端：
-
-```powershell
-cd admin-frontend
-npm ci
-npm run dev
-```
-
-管理端开发地址为 `http://localhost:4173/manage-app/`，API 由 Vite 代理到本地 Spring Boot。
-
-## 验证
-
-```powershell
-cd frontend
+# 构建并检查静态页面及被移除功能
 npm test
-
-cd ..\backend
-mvn test package
-
-cd ..\admin-frontend
-npm run build
 ```
 
-## 线上结构
+## 当前服务器部署
 
-- `/`：Nginx 直接提供 `frontend/out` 静态文件。
-- `/api/`：反向代理到 Spring Boot。
-- `/manage/`：对话和运行管理后台。
-- `/manage-app/`：独立构建的盲盒与 3D 动作管理前端。
-- `/manage/requests`：最近 200 次 API/后台用户操作；每次请求带 `X-Request-Id`，聊天请求可继续查看用户问题、回答、命中意图和置信度。
+- 本地仓库：工作区 `pdd/`。目录名与部署域名独立。
+- 主站：https://www.skynamecat.dpdns.org/
+- 服务器：`43.110.55.103`；发布目录：`/var/www/www`。
+- 上传内容仅为构建产物，排除 `pangbobo/`；不上传源码、Git、依赖或密钥。
+- nginx 配置：`/etc/nginx/hy2.conf`，站点为 `www.skynamecat.dpdns.org`；HTTPS 证书由 acme.sh 自动续期。
+- nginx 修改须先运行 `nginx -t -c /etc/nginx/hy2.conf`，通过后 `systemctl reload hy2-subscription`。
+- `pdd.skynamecat.dpdns.org` 仍是独立占位站点，本次没有替换它。
 
-请求日志不保存 Cookie、密码、授权信息或 URL 查询参数，只记录链路编号、会话编号、方法、路径、状态、耗时、来源 IP、浏览器标识和时间。
-
-## 发布
-
-- GitHub Pages：推送 `snc-master` 后由 `.github/workflows/deploy-pages.yml` 构建 `frontend/`。
-- 自有服务器：后端执行 `deploy/deploy-backend.sh`；公开前端使用 `deploy/deploy-frontend.ps1`；管理前端使用 `deploy/deploy-admin-frontend.ps1`。
+数据库与 Java 后端已从当前版本移除。无需安装 Java、PostgreSQL 或运行常驻 Node 服务，nginx 直接提供静态文件。

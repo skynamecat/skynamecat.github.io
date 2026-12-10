@@ -39,6 +39,9 @@ jobs:
         run: npm run build:pages
         working-directory: frontend
 
+      - name: Exclude archived model assets from publication
+        run: rm -rf frontend/out/pangbobo
+
       - name: Disable Jekyll processing
         run: touch frontend/out/.nojekyll
 

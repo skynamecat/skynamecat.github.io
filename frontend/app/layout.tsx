@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://skynamecat.github.io"),
+  metadataBase: new URL("https://www.skynamecat.dpdns.org"),
   title: "skynamecat — 数字世界里的安静角落",
   description: "skynamecat 的个人主页：想法、创造，以及一些不急着抵达的探索。",
   icons: {
@@ -31,9 +31,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: `
           try {
             var mode = localStorage.getItem("sky-display-mode");
-            document.documentElement.dataset.displayMode = mode === "standard" ? "standard" : "minimal";
+            document.documentElement.dataset.displayMode = mode === "minimal" ? "minimal" : "standard";
           } catch (_) {
-            document.documentElement.dataset.displayMode = "minimal";
+            document.documentElement.dataset.displayMode = "standard";
           }
         ` }} />
       </head>

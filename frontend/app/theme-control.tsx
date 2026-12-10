@@ -14,9 +14,11 @@ export function ThemeControl() {
     const saved = localStorage.getItem("sky-theme") as Theme | null;
     const next = saved ?? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
     document.documentElement.dataset.theme = next;
-    setTheme(next);
+    const id = window.setTimeout(() => setTheme(next), 0);
+    const activeTimers = timers.current;
     return () => {
-      timers.current.forEach(clearTimeout);
+      window.clearTimeout(id);
+      activeTimers.forEach(clearTimeout);
       document.documentElement.classList.remove("theme-switching");
     };
   }, []);

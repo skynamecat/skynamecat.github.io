@@ -15,7 +15,8 @@ export function DisplayModeControl() {
   const [mode, setMode] = useState<DisplayMode>("minimal");
 
   useEffect(() => {
-    setMode(readDisplayMode());
+    const id = window.setTimeout(() => setMode(readDisplayMode()), 0);
+    return () => window.clearTimeout(id);
   }, []);
 
   function toggleMode() {

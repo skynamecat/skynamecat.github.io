@@ -1,8 +1,6 @@
 import { DisplayModeControl } from "./display-mode-control";
-import { BottomLinks } from "./bottom-links";
 import { MinimalDialogue } from "./minimal-dialogue";
 import { MusicControl } from "./music-control";
-import { PangboboLoader } from "./pangbobo-loader";
 import { ThemeControl } from "./theme-control";
 
 const notes = [
@@ -105,7 +103,6 @@ export default function Home() {
         </a>
         </section>
 
-        <BottomLinks />
 
         <footer>
           <p>© {new Date().getFullYear()} skynamecat</p>
@@ -121,11 +118,9 @@ export default function Home() {
           <span>互联网与 AI 产品探索者</span>
         </div>
         <MinimalDialogue />
-        <BottomLinks compact />
       </section>
 
       <MusicControl />
-      <PangboboLoader />
     </main>
   );
 }
