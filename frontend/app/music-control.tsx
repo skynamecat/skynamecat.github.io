@@ -16,7 +16,6 @@ export function MusicControl() {
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const stepRef = useRef(0);
 
-  useEffect(() => () => stopMusic(), []);
 
   function playChord() {
     const context = contextRef.current;
@@ -49,6 +48,7 @@ export function MusicControl() {
     contextRef.current = context;
     gainRef.current = master;
     await context.resume();
+    if (contextRef.current !== context) return;
     playChord();
     timerRef.current = setInterval(playChord, 4200);
     setPlaying(true);
@@ -64,8 +64,10 @@ export function MusicControl() {
     setPlaying(false);
   }
 
+  useEffect(() => () => stopMusic(), []);
+
   function toggleMusic() {
-    if (playing) stopMusic();
+    if (contextRef.current) stopMusic();
     else void startMusic();
   }
 

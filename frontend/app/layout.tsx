@@ -27,7 +27,15 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="zh-CN" suppressHydrationWarning>
-      <head></head>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `
+          (() => {
+            let theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            try { theme = localStorage.getItem('sky-theme') || theme; } catch {}
+            document.documentElement.dataset.theme = theme;
+          })();
+        ` }} />
+      </head>
       <body>{children}</body>
     </html>
   );

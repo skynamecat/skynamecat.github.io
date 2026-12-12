@@ -1,77 +1,28 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-
-type Theme = "light" | "dark";
-
 export function ThemeControl() {
-  const [theme, setTheme] = useState<Theme>("dark");
-  const [transition, setTransition] = useState<Theme | null>(null);
-  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
-
-  useEffect(() => {
-    const saved = localStorage.getItem("sky-theme") as Theme | null;
-    const next = saved ?? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-    document.documentElement.dataset.theme = next;
-    const id = window.setTimeout(() => setTheme(next), 0);
-    const activeTimers = timers.current;
-    return () => {
-      window.clearTimeout(id);
-      activeTimers.forEach(clearTimeout);
-      document.documentElement.classList.remove("theme-switching");
-    };
-  }, []);
-
   function toggleTheme() {
-    if (transition) return;
-    const next = theme === "dark" ? "light" : "dark";
-    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (reduceMotion) {
-      document.documentElement.dataset.theme = next;
+    const root = document.documentElement;
+    const next = root.dataset.theme === "light" ? "dark" : "light";
+    root.dataset.theme = next;
+    try {
       localStorage.setItem("sky-theme", next);
-      setTheme(next);
-      return;
+    } catch {
+      // Private browsing may disallow persistent storage.
     }
-
-    document.documentElement.classList.add("theme-switching");
-    setTransition(next);
-    timers.current.push(setTimeout(() => {
-      document.documentElement.dataset.theme = next;
-      localStorage.setItem("sky-theme", next);
-      setTheme(next);
-    }, 980));
-    timers.current.push(setTimeout(() => {
-      setTransition(null);
-      document.documentElement.classList.remove("theme-switching");
-    }, 1550));
   }
 
   return (
-    <>
-      <button
-        className="theme-control"
-        type="button"
-        onClick={toggleTheme}
-        disabled={Boolean(transition)}
-        aria-label={theme === "dark" ? "太阳升起，切换到白天模式" : "太阳落下，切换到夜间模式"}
-        title={theme === "dark" ? "迎来白天" : "进入夜晚"}
-      >
-        <span className="celestial-button" aria-hidden="true">
-          <i className="celestial-core" />
-          <i className="celestial-ray ray-one" />
-          <i className="celestial-ray ray-two" />
-        </span>
-      </button>
-      {transition && createPortal(
-        <div className={`solar-transition to-${transition}`} aria-hidden="true">
-          <i className="transition-sun" />
-          <i className="transition-moon" />
-          <i className="transition-horizon" />
-        </div>,
-        document.body,
-      )}
-    </>
+    <button className="theme-control" type="button" onClick={toggleTheme}>
+      <span className="day-label">切换到白天模式</span>
+      <span className="night-label">切换到夜间模式</span>
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+        <g className="day-icon">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3" />
+        </g>
+        <path className="night-icon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z" />
+      </svg>
+    </button>
   );
 }

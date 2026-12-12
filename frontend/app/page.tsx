@@ -1,3 +1,4 @@
+import { WindowScene } from "./window-scene";
 import { MusicControl } from "./music-control";
 import { ThemeControl } from "./theme-control";
 
@@ -28,38 +29,28 @@ export default function Home() {
             <a href="#about">关于</a>
             <a href="#notes">片段</a>
             <a href="https://github.com/skynamecat" target="_blank" rel="noreferrer">
-GitHub
+              GitHub
             </a>
           </nav>
           <ThemeControl />
         </div>
       </header>
 
-      <div className="standard-home">
-        <section className="hero" id="top">
-        <p className="eyebrow">欢迎来坐坐</p>
-        <h1>
-          在数字世界里，
-          <br />
-          留一块<span className="accent">安静的地方</span>。
-        </h1>
-        <p className="intro">
-          你好，我是 skynamecat。这里收留正在发生的想法、做过的小东西，
-          以及一些不急着抵达的探索。
-        </p>
+      <section className="hero" id="top">
+        <div className="greeting">
+          <h1>在数字世界里，<br />留一块安静的地方。</h1>
+          <p className="intro">
+            你好，我是 skynamecat。欢迎来坐坐。<br />
+            这里收留正在发生的想法、做过的小东西，以及一些不急着抵达的探索。
+          </p>
+        </div>
+        <WindowScene />
         <a className="scroll-cue" href="#about">
           往下看看 <span aria-hidden="true">↓</span>
         </a>
-        <div className="orb orb-one" aria-hidden="true" />
-        <div className="orb orb-two" aria-hidden="true" />
-        <div className="moon" aria-hidden="true">
-          <i className="moon-crater crater-one" />
-          <i className="moon-crater crater-two" />
-          <i className="moon-crater crater-three" />
-        </div>
-        </section>
+      </section>
 
-        <section className="about section" id="about">
+      <section className="about section" id="about">
         <div className="about-grid">
           <h2>喜欢简单的界面，<br />也喜欢复杂的问题。</h2>
           <div className="about-copy">
@@ -70,9 +61,9 @@ GitHub
             <p className="aside">目前状态：探索中，偶尔发呆。</p>
           </div>
         </div>
-        </section>
+      </section>
 
-        <section className="section" id="notes">
+      <section className="section" id="notes">
         <div className="section-heading">
           <h2>一些反复想起的事</h2>
         </div>
@@ -84,23 +75,20 @@ GitHub
             </article>
           ))}
         </div>
-        </section>
+      </section>
 
-        <section className="contact section">
+      <section className="contact section">
         <h2>如果你也在创造什么，<br />很高兴认识你。</h2>
+        <p>安静生长，保持浪漫。</p>
         <a className="contact-link" href="https://github.com/skynamecat" target="_blank" rel="noreferrer">
-在 GitHub 找到我
+          在 GitHub 找到我
         </a>
-        </section>
+      </section>
 
-
-        <footer>
-          <p>© {new Date().getFullYear()} skynamecat</p>
-          <p>安静生长，保持浪漫。</p>
-        </footer>
-      </div>
-
-
+      <footer>
+        <p>© {new Date().getFullYear()} skynamecat</p>
+        <a href="#top">回到顶部</a>
+      </footer>
       <MusicControl />
     </main>
   );
